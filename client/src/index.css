@@ -1,0 +1,313 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   Carros Manaus — Design Tokens
+   Light theme, ink + warm bone + verde Amazônia. Apple system stack.
+   Coordenadas: 03°06′S · 60°01′W
+   ============================================================ */
+:root {
+  /* COLOR */
+  --vx-ink:        #0A0A0A;
+  --vx-bone:       #FFFFFF;   /* card surface (paper) */
+  --vx-snow:       #F6F4EF;   /* page bg — warm bone Carros Manaus */
+  --vx-mist:       #FBF9F4;   /* whisper warm */
+
+  /* Carros Manaus — accents */
+  --cm-green:      #008F5C;   /* dossel da Amazônia */
+  --cm-green-deep: #014734;
+  --cm-sand:       #C9A876;   /* areia do Solimões */
+  --cm-river:      #1A4A5E;   /* Rio Negro profundo */
+
+  --vx-granite-0:  #FFFFFF;
+  --vx-granite-50: #FBFBFD;
+  --vx-granite-100:#F6F4EF;
+  --vx-granite-200:#E8E5DE;
+  --vx-granite-300:#D2CFC7;
+  --vx-granite-400:#A1A1A6;
+  --vx-granite-500:#6E6E73;
+  --vx-granite-600:#424245;
+  --vx-granite-700:#2C2C2E;
+  --vx-granite-800:#1D1D1F;
+  --vx-granite-900:#0A0A0A;
+
+  --vx-success:    var(--cm-green);
+  --vx-warning:    #D4AF00;
+  --vx-danger:     #FF3B5C;
+  --vx-info:       var(--cm-river);
+
+  --vx-fg-1: var(--vx-ink);
+  --vx-fg-2: var(--vx-granite-600);
+  --vx-fg-3: var(--vx-granite-500);
+  --vx-fg-4: var(--vx-granite-400);
+
+  --vx-border-1: rgba(14,14,16,0.10);
+  --vx-border-2: rgba(14,14,16,0.18);
+
+  --vx-shadow-1: 0 1px 2px rgba(10,10,10,0.04), 0 1px 1px rgba(10,10,10,0.03);
+  --vx-shadow-2: 0 2px 4px rgba(10,10,10,0.05), 0 4px 8px rgba(10,10,10,0.04);
+  --vx-shadow-3: 0 6px 12px rgba(10,10,10,0.06), 0 12px 24px rgba(10,10,10,0.06);
+  --vx-shadow-4: 0 16px 32px rgba(10,10,10,0.08), 0 28px 56px rgba(10,10,10,0.10);
+  --vx-shadow-focus: 0 0 0 3px rgba(10,10,10,0.18);
+}
+
+/* ============================================================
+   Base reset
+   ============================================================ */
+@layer base {
+  html {
+    font-family: var(--vx-font-sans, -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", "Segoe UI", system-ui, sans-serif);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-bone text-ink;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  ::selection {
+    @apply bg-ink text-bone;
+  }
+  *:focus-visible {
+    outline: none;
+    box-shadow: var(--vx-shadow-focus);
+    border-radius: 4px;
+  }
+}
+
+/* ============================================================
+   Typography — Vexa semantic classes
+   ============================================================ */
+@layer components {
+  .vx-display {
+    @apply font-display font-normal tracking-tight;
+    font-size: 56px;
+    line-height: 1.05;
+  }
+  .vx-h1 {
+    @apply font-sans font-light tracking-tight;
+    font-size: 40px;
+    line-height: 1.08;
+  }
+  .vx-h2 {
+    @apply font-sans font-normal tracking-snug;
+    font-size: 26px;
+    line-height: 1.2;
+  }
+  .vx-h3 {
+    @apply font-sans font-semibold tracking-snug;
+    font-size: 18px;
+    line-height: 1.25;
+  }
+  .vx-h4 {
+    @apply font-sans font-semibold;
+    font-size: 15px;
+    line-height: 1.3;
+  }
+  .vx-eyebrow {
+    @apply font-sans font-semibold uppercase tracking-wider text-granite-500;
+    font-size: 12px;
+    line-height: 1;
+  }
+  .vx-lede {
+    @apply font-display italic font-normal text-granite-600;
+    font-size: 24px;
+    line-height: 1.45;
+  }
+  .vx-body {
+    @apply font-sans font-normal text-ink;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+  .vx-small {
+    @apply font-sans font-normal text-granite-600;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .vx-mono {
+    @apply font-mono;
+    font-size: 13px;
+  }
+  .vx-numeric {
+    @apply font-sans font-extralight tracking-tight tabular-nums;
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  /* Compat: existing components use .display / .label-data — keep them mapped */
+  .display          { @apply vx-h1; }
+  .display-italic   { @apply vx-h1 italic; }
+  .label-eyebrow    { @apply vx-eyebrow; }
+  .label-data       { @apply vx-eyebrow; }
+  .num-display      { @apply vx-numeric; }
+  .mono             { @apply vx-mono uppercase tracking-wider; }
+
+  /* ============================================================
+     Buttons — pill radius, ink primary
+     ============================================================ */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 font-sans font-semibold rounded-pill border border-transparent transition-all duration-fast ease-editorial disabled:opacity-40 disabled:cursor-not-allowed;
+    padding: 11px 22px;
+    font-size: 14px;
+  }
+  .btn-sm {
+    padding: 7px 14px;
+    font-size: 12px;
+  }
+  .btn-ink {
+    @apply btn bg-ink text-bone;
+  }
+  .btn-ink:hover {
+    background: var(--vx-granite-700);
+    box-shadow: var(--vx-shadow-inset);
+  }
+  /* Verde Amazônia — usado em WhatsApp / CTA principal. Mantido o alias .btn-amber pra não quebrar telas existentes. */
+  .btn-green, .btn-amber {
+    @apply btn text-bone;
+    background: var(--cm-green);
+  }
+  .btn-green:hover, .btn-amber:hover {
+    background: var(--cm-green-deep);
+    box-shadow: var(--vx-shadow-inset);
+  }
+  .btn-outline {
+    @apply btn bg-transparent text-ink border-ink;
+  }
+  .btn-outline:hover {
+    background: rgba(10,10,10,0.04);
+  }
+  .btn-ghost {
+    @apply btn bg-transparent text-ink;
+  }
+  .btn-ghost:hover {
+    background: rgba(10,10,10,0.06);
+  }
+  .btn-paper {
+    @apply btn bg-snow text-ink;
+  }
+  .btn-paper:hover {
+    background: var(--vx-granite-200);
+  }
+  .btn-danger {
+    @apply btn bg-ink text-bone border-danger/40;
+  }
+  .btn-link {
+    @apply inline-flex items-center gap-2 font-sans font-medium text-granite-500 hover:text-ink transition-colors;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+  }
+  .btn-icon {
+    @apply inline-flex items-center justify-center transition-colors;
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    color: var(--vx-fg-2);
+  }
+  .btn-icon:hover {
+    background: rgba(10,10,10,0.06);
+    color: var(--vx-ink);
+  }
+
+  /* ============================================================
+     Inputs
+     ============================================================ */
+  .input {
+    @apply w-full font-sans bg-bone text-ink placeholder:text-granite-400 transition-all duration-fast ease-editorial;
+    font-size: 14px;
+    padding: 11px 14px;
+    border: 1px solid var(--vx-border-2);
+    border-radius: 14px;
+  }
+  .input:focus {
+    outline: none;
+    border-color: var(--vx-ink);
+    box-shadow: var(--vx-shadow-focus);
+  }
+  .input-boxed {
+    @apply input;
+    background: var(--vx-snow);
+  }
+  .input-error {
+    border-color: var(--vx-danger);
+  }
+  .label, .field-label {
+    @apply vx-eyebrow block;
+    margin-bottom: 6px;
+  }
+  .field { @apply space-y-1.5; }
+
+  /* ============================================================
+     Structural / surfaces
+     ============================================================ */
+  .section {
+    @apply border-t border-granite-200;
+  }
+  .section-ink {
+    @apply bg-ink text-bone border-y border-ink;
+  }
+  .section-paper {
+    @apply bg-snow text-ink border-y border-granite-200;
+  }
+  .frame {
+    @apply border border-granite-200;
+  }
+  .divider-thin {
+    @apply h-px bg-granite-200;
+  }
+  .vx-card {
+    @apply bg-bone border border-granite-200 rounded-md;
+    box-shadow: var(--vx-shadow-1);
+  }
+
+  /* ============================================================
+     Pills / badges — small uppercase markers
+     ============================================================ */
+  .pill {
+    @apply inline-flex items-center gap-1.5 font-mono uppercase border;
+    height: 22px;
+    padding: 0 10px;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    border-radius: 999px;
+  }
+  .pill-disponivel  { @apply pill border-success/40 text-success-deep; background: rgba(22,201,100,0.06); }
+  .pill-reservado   { @apply pill border-warning/40 text-warning-deep; background: rgba(212,175,0,0.08); }
+  .pill-vendido     { @apply pill border-granite-300 text-granite-500 bg-granite-100; }
+  .pill-manutencao  { @apply pill border-danger/40 text-danger-deep; background: rgba(255,59,92,0.06); }
+  .pill-pendente    { @apply pill border-warning/40 text-warning-deep; background: rgba(212,175,0,0.08); }
+  .pill-paga        { @apply pill border-success/40 text-success-deep; background: rgba(22,201,100,0.06); }
+
+  /* ============================================================
+     Animations — calm reveals
+     ============================================================ */
+  .reveal { animation: reveal 0.5s var(--vx-ease-out, cubic-bezier(0.22, 0.61, 0.36, 1)) both; }
+  .reveal-1 { animation-delay: 0.05s; }
+  .reveal-2 { animation-delay: 0.12s; }
+  .reveal-3 { animation-delay: 0.20s; }
+  .reveal-4 { animation-delay: 0.28s; }
+  .reveal-5 { animation-delay: 0.36s; }
+  @keyframes reveal {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal-from-left {
+    animation: revealFromLeft 0.8s var(--vx-ease-out, cubic-bezier(0.22, 0.61, 0.36, 1)) both;
+  }
+  @keyframes revealFromLeft {
+    from { opacity: 0; clip-path: inset(0 100% 0 0); }
+    to   { opacity: 1; clip-path: inset(0 0% 0 0); }
+  }
+}
+
+@layer utilities {
+  /* Sticky nav with Apple-like translucency */
+  .vx-glass {
+    background: rgba(255,255,255,0.78);
+    backdrop-filter: saturate(180%) blur(28px);
+    -webkit-backdrop-filter: saturate(180%) blur(28px);
+  }
+  /* Subtle hairline border */
+  .border-hairline { border-color: var(--vx-border-1); }
+}

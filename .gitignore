@@ -1,0 +1,21 @@
+node_modules
+dist
+build
+.env
+.env.local
+.env.*.local
+*.log
+npm-debug.log*
+.DS_Store
+.cache
+.vite
+coverage
+uploads/*
+!uploads/.gitkeep
+.replit.local
+.preview-data.json
+_capture-seed.mjs
+.vexa-pgdata
+# Dados/arquivos que não devem ir pro repo público
+*.xlsx
+image-*.png

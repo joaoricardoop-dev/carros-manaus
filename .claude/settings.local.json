@@ -1,0 +1,36 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "WebFetch(domain:bndv.com.br)",
+      "Bash(npm install *)",
+      "mcp__Claude_Preview__preview_start",
+      "Read(//private/tmp/**)",
+      "Bash(curl -s -X POST http://localhost:3000/api/auth/login -H \"Content-Type: application/json\" -d '{\"email\":\"admin@vexamotors.com\",\"password\":\"admin123\"}')",
+      "Bash(python3 -c \"import sys,json; print\\(json.loads\\(sys.stdin.read\\(\\)\\)['token']\\)\")",
+      "Read(//tmp/**)",
+      "Bash(curl -s http://localhost:3000/api/contratos/1/compra-venda -H \"Authorization: Bearer $\\(cat /tmp/vexa_token.txt\\)\" -o /tmp/contrato-vexa.pdf)",
+      "Bash(pdftoppm -png -r 110 -f 1 -l 1 /tmp/vexa-compra-venda.pdf /tmp/contrato-pg)",
+      "WebFetch(domain:skills.sh)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "Bash(npm list *)",
+      "Bash(NODE_PATH=/opt/homebrew/lib/node_modules node /tmp/gen_vexa_docs.js)",
+      "Bash(python '/Users/paulo/Library/Application Support/Claude/local-agent-mode-sessions/skills-plugin/4a97b679-bf7d-49c1-accb-70260a22f7be/bf96126d-c173-4e90-87f0-c923dd2b6a70/skills/docx/scripts/office/validate.py' contrato-compra-venda.docx)",
+      "Bash(python '/Users/paulo/Library/Application Support/Claude/local-agent-mode-sessions/skills-plugin/4a97b679-bf7d-49c1-accb-70260a22f7be/bf96126d-c173-4e90-87f0-c923dd2b6a70/skills/docx/scripts/office/validate.py' termo-recebimento-veiculo.docx)",
+      "Bash(python3 '/Users/paulo/Library/Application Support/Claude/local-agent-mode-sessions/skills-plugin/4a97b679-bf7d-49c1-accb-70260a22f7be/bf96126d-c173-4e90-87f0-c923dd2b6a70/skills/docx/scripts/office/validate.py' contrato-compra-venda.docx)",
+      "Bash(python3 '/Users/paulo/Library/Application Support/Claude/local-agent-mode-sessions/skills-plugin/4a97b679-bf7d-49c1-accb-70260a22f7be/bf96126d-c173-4e90-87f0-c923dd2b6a70/skills/docx/scripts/office/validate.py' termo-recebimento-veiculo.docx)",
+      "Bash(pandoc \"contrato-compra-venda.docx\" -o /tmp/contrato_check.md)",
+      "Bash(pandoc \"termo-recebimento-veiculo.docx\" -o /tmp/termo_check.md)",
+      "Bash(python3)",
+      "Bash(ls \"/Users/paulo/Library/Application Support/Claude/local-agent-mode-sessions/skills-plugin/4a97b679-bf7d-49c1-accb-70260a22f7be/bf96126d-c173-4e90-87f0-c923dd2b6a70/skills/xlsx/scripts/\")",
+      "Bash(python3 build_erp.py)",
+      "Bash(python3 \"/Users/paulo/Library/Application Support/Claude/local-agent-mode-sessions/skills-plugin/4a97b679-bf7d-49c1-accb-70260a22f7be/bf96126d-c173-4e90-87f0-c923dd2b6a70/skills/xlsx/scripts/recalc.py\" \"/Users/paulo/O Estrategista Dropbox/Paulo Reis/Mac/Desktop/Vexa Motors/Aurion ERP.xlsx\" 90)",
+      "Bash(ls /Applications/ | grep -i \"office\\\\|libre\" ; which soffice ; ls -la \"/Applications/LibreOffice.app/Contents/MacOS/soffice\" 2>/dev/null)",
+      "Bash(mdfind -name \"LibreOffice.app\")",
+      "Bash(brew list *)",
+      "Bash(brew search *)",
+      "Bash(python3 validate_erp.py)",
+      "Bash(osascript)"
+    ]
+  }
+}

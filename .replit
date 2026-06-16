@@ -1,0 +1,23 @@
+modules = ["nodejs-20", "postgresql-16"]
+run = "npm run dev"
+hidden = [".config", ".git", "node_modules", "dist", ".cache"]
+
+[nix]
+channel = "stable-24_05"
+
+[env]
+NODE_ENV = "development"
+PORT = "3000"
+
+[deployment]
+deploymentTarget = "cloudrun"
+build = ["npm", "run", "build"]
+run = ["npm", "start"]
+
+[[ports]]
+localPort = 3000
+externalPort = 80
+
+[[ports]]
+localPort = 5173
+externalPort = 3001
